@@ -126,3 +126,34 @@ nav a{padding:6px 10px}
     gap: 10px;
   }
 }
+/* Linha vertical do novo currículo */
+.novo-curriculo .trilha-nivel1 {
+  border-left: 1px solid var(--line);
+  margin-left: 16px;
+  padding-left: 16px;
+}
+
+/* Posição das bolinhas */
+.novo-curriculo .lic {
+  position: relative;
+}
+
+/* Bolinha padrão: aula disponível */
+.novo-curriculo .lic::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--gold);
+}
+
+/* Aula em preparação */
+.novo-curriculo .lic.bloq::before {
+  background: var(--line);
+  border-color: var(--line);
+}
