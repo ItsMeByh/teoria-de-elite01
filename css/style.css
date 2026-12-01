@@ -163,4 +163,5 @@ nav a{padding:6px 10px}
 .card.novo-curriculo {
   background: transparent;
   backdrop-filter: none;
+  border: nome;
 }
