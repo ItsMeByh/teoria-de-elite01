@@ -159,3 +159,8 @@ nav a{padding:6px 10px}
   background: var(--line);
   border-color: var(--line);
 }
+/* Fundo exclusivo do novo currículo */
+.card.novo-curriculo {
+  background: transparent;
+  backdrop-filter: none;
+}
