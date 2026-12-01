@@ -432,7 +432,7 @@ ${!S.admin ? `
     <details style="margin:12px 0">
       <summary><b>${etapa.nome}</b></summary>
 
-      <div style="padding:12px">
+    <div class="trilha-nivel1" style="padding:12px">
         ${CURRICULO_NIVEL_1
           .filter(aula => aula.etapa === etapa.id)
         .map(aula => {
