@@ -449,42 +449,17 @@ ${!S.admin ? `
       </p>
     `;
   }
-
-  return `
-    <details style="margin:10px 0;padding:12px;border:1px solid #888;border-radius:8px">
-      <summary style="cursor:pointer">
-        📖 ${String(aula.numero).padStart(2, "0")} —
-        ${esc(pronta.titulo)}
-      </summary>
-
-      <div style="padding-top:12px">
-        <p><b>🎯 Objetivo:</b> ${esc(pronta.objetivo)}</p>
-
-        ${pronta.corpo.map(paragrafo => `
-          <p>${esc(paragrafo)}</p>
-        `).join("")}
-
-        <p><b>📝 Resumo:</b> ${esc(pronta.resumo)}</p>
-
-    ${(pronta.quiz || []).map((pergunta, indice) => `
-  <div class="card" style="margin:12px 0;padding:12px">
-    <p><b>Questão ${indice + 1}:</b> ${esc(pergunta.q)}</p>
-
-    ${(pergunta.o || []).map((opcao, i) => `
-      <label style="display:block;margin:8px 0;cursor:pointer">
-        <input
-          type="radio"
-          name="quiz-novo-${pronta.numero}-${indice}"
-          value="${i}"
-        >
-        ${esc(opcao)}
-      </label>
-    `).join("")}
-  </div>
-`).join("")}
-      </div>
-    </details>
-  `;
+return `
+  <a
+    href="#/aulaNivel1/${pronta.numero}"
+    class="lic disponivel"
+    style="display:flex;align-items:center;gap:12px;margin:10px 0;text-decoration:none"
+  >
+    <span>${String(pronta.numero).padStart(2, "0")}</span>
+    <span>${esc(pronta.titulo)}</span>
+    <small>📖 Abrir aula</small>
+  </a>
+`;
 }).join("")}
       </div>
     </details>
