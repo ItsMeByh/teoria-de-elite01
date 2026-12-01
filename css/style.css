@@ -90,3 +90,39 @@ nav a{padding:14px 12px;font-size:1rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pauta line{stroke-dashoffset:0}.pauta circle{opacity:.9}}
 [hidden]{display:none!important}
 nav a{padding:6px 10px}
+/* TEORIA DE ELITE — NOVO CURRÍCULO NÍVEL I */
+
+/* Espaçamento exclusivo das aulas novas */
+.novo-curriculo .lic {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  min-height: 76px;
+  margin: 14px 0;
+  border-radius: 16px;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.novo-curriculo .lic:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.novo-curriculo .lic span:first-child {
+  min-width: 34px;
+  font-weight: 700;
+}
+
+.novo-curriculo .lic span:nth-child(2) {
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .novo-curriculo .lic {
+    padding: 16px;
+    min-height: 68px;
+    gap: 10px;
+  }
+}
