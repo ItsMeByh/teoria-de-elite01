@@ -440,15 +440,19 @@ ${!S.admin ? `
     a => a.numero === aula.numero
   );
 
-  if (!pronta) {
-    return `
-      <p>
-        ${String(aula.numero).padStart(2, "0")} —
-        ${esc(aula.titulo)}
-        <small class="mute">🔒 Em preparação</small>
-      </p>
-    `;
-  }
+ if (!pronta) {
+  return `
+    <div
+      class="lic bloq"
+      style="display:flex;align-items:center;gap:16px;margin:14px 0"
+      aria-label="Aula ${aula.numero} em preparação"
+    >
+      <span>${String(aula.numero).padStart(2, "0")}</span>
+      <span>${esc(aula.titulo)}</span>
+      <small>🔒 Em preparação</small>
+    </div>
+  `;
+}
 return `
   <a
     href="#/aulaNivel1/${pronta.numero}"
