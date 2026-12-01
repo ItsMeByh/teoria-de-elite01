@@ -163,7 +163,7 @@ nav a{padding:6px 10px}
 .card.novo-curriculo {
   background: transparent;
   backdrop-filter: none;
-  border: nome;
+  border-width: 0;
 }
 /* Títulos das etapas do novo currículo */
 .novo-curriculo summary {
