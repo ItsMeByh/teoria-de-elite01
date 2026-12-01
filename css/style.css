@@ -159,9 +159,3 @@ nav a{padding:6px 10px}
   background: var(--line);
   border-color: var(--line);
 }
-/* Novo currículo — remover fundo da área das aulas */
-.novo-curriculo .trilha-nivel1 {
-  background: transparent;
-  box-shadow: none;
-  border-radius: 0;
-}
