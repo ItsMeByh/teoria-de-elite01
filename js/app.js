@@ -424,7 +424,7 @@ ${!S.admin ? `
 ` : S.admin
   ? `<p class="mute">🛠️ Modo administrador: você poderá testar todos os instrumentos.</p>`
   : `<p class="mute">🎼 Instrumento escolhido: ${esc(S.instrumento)}</p>`}
-<div class="card" style="margin:20px 0">
+<div class="card novo-curriculo" style="margin:20px 0">
   <h3>📚 Novo currículo — Nível I</h3>
   <p class="mute">Conheça as 50 aulas planejadas para sua formação musical.</p>
 
