@@ -450,19 +450,7 @@ ${!S.admin ? `
             const pronta = AULAS_NIVEL_1.find(
               a => a.numero === aula.numero
             );
-
-            const estilo = `
-              display:flex;
-              align-items:center;
-              gap:16px;
-              padding:22px;
-              min-height:76px;
-              border:1px solid var(--line);
-              border-radius:14px;
-              background:var(--card);
-              text-decoration:none;
-              color:inherit;
-            `;
+         const estilo = "";
 
             const conteudo = `
               <span style="font-weight:700;font-size:18px">
