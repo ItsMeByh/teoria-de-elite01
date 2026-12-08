@@ -424,7 +424,85 @@ ${!S.admin ? `
 ` : S.admin
   ? `<p class="mute">🛠️ Modo administrador: você poderá testar todos os instrumentos.</p>`
   : `<p class="mute">🎼 Instrumento escolhido: ${esc(S.instrumento)}</p>`}
-<div class="card novo-curriculo" style="margin:20px 0">
+<div class="novo-curriculo" style="margin:24px 0">
+
+  <h2 style="font-size:36px;margin-bottom:10px">
+    Formação Musical — Nível I
+  </h2>
+
+  <p class="mute" style="margin-bottom:32px">
+    Sua jornada de aprendizado musical em 50 aulas.
+  </p>
+
+  ${STAGES.map(etapa => `
+    <section style="margin:38px 0">
+
+      <h2 style="font-size:30px;margin-bottom:22px">
+        ${esc(etapa.nome)}
+      </h2>
+
+      <div style="display:grid;gap:14px">
+
+        ${CURRICULO_NIVEL_1
+          .filter(aula => aula.etapa === etapa.id)
+          .map(aula => {
+
+            const pronta = AULAS_NIVEL_1.find(
+              a => a.numero === aula.numero
+            );
+
+            const estilo = `
+              display:flex;
+              align-items:center;
+              gap:16px;
+              padding:22px;
+              min-height:76px;
+              border:1px solid var(--line);
+              border-radius:14px;
+              background:var(--card);
+              text-decoration:none;
+              color:inherit;
+            `;
+
+            const conteudo = `
+              <span style="font-weight:700;font-size:18px">
+                ${String(aula.numero).padStart(2, "0")}
+              </span>
+
+              <span style="flex:1;font-size:17px">
+                ${esc(aula.titulo)}
+              </span>
+
+              <small class="mute">
+                ${pronta ? "📖 Abrir" : "🔒 Em preparação"}
+              </small>
+            `;
+
+            if (!pronta) {
+              return `
+                <div class="lic bloq" style="${estilo}">
+                  ${conteudo}
+                </div>
+              `;
+            }
+
+            return `
+              <a
+                class="lic disponivel"
+                href="#/aulaNivel1/${pronta.numero}"
+                style="${estilo}"
+              >
+                ${conteudo}
+              </a>
+            `;
+
+          }).join("")}
+
+      </div>
+    </section>
+  `).join("")}
+
+</div>
   <h3>📚 Novo currículo — Nível I</h3>
   <p class="mute">Conheça as 50 aulas planejadas para sua formação musical.</p>
 
