@@ -503,50 +503,7 @@ ${!S.admin ? `
   `).join("")}
 
 </div>
-  <h3>📚 Novo currículo — Nível I</h3>
-  <p class="mute">Conheça as 50 aulas planejadas para sua formação musical.</p>
 
-  ${STAGES.map(etapa => `
-    <details style="margin:12px 0">
-      <summary><b>${etapa.nome}</b></summary>
-
-    <div class="trilha-nivel1" style="padding:12px">
-        ${CURRICULO_NIVEL_1
-          .filter(aula => aula.etapa === etapa.id)
-        .map(aula => {
-  const pronta = AULAS_NIVEL_1.find(
-    a => a.numero === aula.numero
-  );
-
- if (!pronta) {
-  return `
-    <div
-      class="lic bloq"
-      style="display:flex;align-items:center;gap:16px;margin:14px 0"
-      aria-label="Aula ${aula.numero} em preparação"
-    >
-      <span>${String(aula.numero).padStart(2, "0")}</span>
-      <span>${esc(aula.titulo)}</span>
-      <small>🔒 Em preparação</small>
-    </div>
-  `;
-}
-return `
-  <a
-    href="#/aulaNivel1/${pronta.numero}"
-    class="lic disponivel"
-    style="display:flex;align-items:center;gap:12px;margin:10px 0;text-decoration:none"
-  >
-    <span>${String(pronta.numero).padStart(2, "0")}</span>
-    <span>${esc(pronta.titulo)}</span>
-    <small>📖 Abrir aula</small>
-  </a>
-`;
-}).join("")}
-      </div>
-    </details>
-  `).join("")}
-</div>
 </section>`;
 
 let okq = new Set();
