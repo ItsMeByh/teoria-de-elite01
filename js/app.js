@@ -1276,6 +1276,7 @@ const acao = acoes[b.dataset.act];
 if (acao) {
   acao(b);
 }
+});
 document.addEventListener("submit", async e => {
   e.preventDefault();
   if (e.target.id === "perfil") {
