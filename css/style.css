@@ -161,12 +161,15 @@ nav a{padding:6px 10px}
   background: var(--line);
   border-color: var(--line);
 }
-/* Fundo exclusivo do novo currículo */
-.card.novo-curriculo {
-  background: transparent;
-  backdrop-filter: none;
-  border-width: 0;
+/* Trilha vertical das aulas do Nível I */
+.novo-curriculo section > div {
+  position: relative;
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 2px solid var(--line);
 }
-/* Títulos das etapas do novo currículo */
-.novo-curriculo summary {
-  border: none;
+
+/* Espaço para as bolinhas da trilha */
+.novo-curriculo section > div > .lic {
+  margin-left: 8px;
+}
