@@ -656,22 +656,25 @@ function aulaNivel1(id) {
 
       <h3>📝 Quiz</h3>
 
-      ${(l.quiz || []).map((q, i) => `
-        <div class="q">
-          <p><b>Questão ${i + 1}:</b> ${esc(q.q)}</p>
+     <div id="quiz-nivel1">
+  ${(l.quiz || []).map((q, i) => `
+    <div class="q">
+      <p><b>Questão ${i + 1}:</b> ${esc(q.q)}</p>
 
-          ${q.o.map((opcao, j) => `
-            <label style="display:block;margin:10px 0">
-              <input
-                type="radio"
-                name="quiz-nivel1-${l.numero}-${i}"
-                value="${j}"
-              >
-              ${esc(opcao)}
-            </label>
-          `).join("")}
-        </div>
+      ${q.o.map((opcao, j) => `
+        <label style="display:flex;align-items:center;gap:12px;margin:12px 0;cursor:pointer">
+          <input
+            type="radio"
+            name="quiz-nivel1-${l.numero}-${i}"
+            value="${j}"
+            style="width:18px;height:18px;min-height:18px;flex:none;margin:0"
+          >
+          <span>${esc(opcao)}</span>
+        </label>
       `).join("")}
+    </div>
+  `).join("")}
+</div>
 
       <div class="card" style="margin:18px 0">
         <b>📚 Resumo:</b> ${esc(l.resumo)}
