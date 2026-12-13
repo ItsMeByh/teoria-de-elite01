@@ -1264,8 +1264,18 @@ if (botaoProxima) {
   return;
 }
   const b = e.target.closest("[data-act]"); if (!b) return;
-  ({ resp: responder, concluir, finalizar })[b.dataset.act](b);
-});
+const acoes = {
+  resp: responder,
+  concluir,
+  finalizar,
+  "corrigir-quiz-nivel1": corrigirQuizNivel1
+};
+
+const acao = acoes[b.dataset.act];
+
+if (acao) {
+  acao(b);
+}
 document.addEventListener("submit", async e => {
   e.preventDefault();
   if (e.target.id === "perfil") {
