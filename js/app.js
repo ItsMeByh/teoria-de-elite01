@@ -677,8 +677,20 @@ function aulaNivel1(id) {
 </div>
 
       <div class="card" style="margin:18px 0">
-        <b>📚 Resumo:</b> ${esc(l.resumo)}
-      </div>
+       <button
+  type="button"
+  class="btn"
+  data-act="corrigir-quiz-nivel1"
+>
+  Corrigir respostas
+</button>
+
+<div
+  id="resultado-quiz-nivel1"
+  role="status"
+  aria-live="polite"
+  style="margin-top:16px"
+></div>
 
       <p class="mute">
         Correção e conclusão da aula em desenvolvimento.
