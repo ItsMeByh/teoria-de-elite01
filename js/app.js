@@ -771,29 +771,38 @@ const materiais = () => `<section class="pg"><h2>Materiais</h2><label>Buscar<inp
 </p>
 
 <div class="grid">
- 
-  <details class="card">
-  <summary>📁 Johann Pachelbel — 1 obra</summary>
 
-  <p>🎻 Cânone em Ré maior</p>
+  ${[...new Set(PARTITURAS_VIOLINO.map(p => p[0]))]
+    .map(compositor => {
 
-  <a href="01_Canone_em_Re_maior_Johann_Pachelbel.pdf"
-     target="_blank"
-     rel="noopener noreferrer">
-    📄 Visualizar partitura →
-  </a>
-</details>
-<details class="card">
-  <summary>📁 Antonio Vivaldi — 3 obra</summary>
+      const obras = PARTITURAS_VIOLINO.filter(
+        p => p[0] === compositor
+      );
 
-<p>🌸 A Primavera — RV 269</p>
-<a
- href="02_A_Primavera_RV_269_Antonio_Vivaldi.pdf"
-     target="_blank"
-     rel="noopener noreferrer">
-    📄 Visualizar partitura →
-  </a>
-</details>
+      return `
+        <details class="card">
+          <summary>
+            📁 ${esc(compositor)} — ${obras.length} obra(s)
+          </summary>
+
+          ${obras.map(obra => `
+            <div style="margin:16px 0">
+              <p>🎻 ${esc(obra[1])}</p>
+
+              <a
+                href="partituras/violino/${encodeURIComponent(obra[2])}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                📄 Visualizar partitura
+              </a>
+            </div>
+          `).join("")}
+
+        </details>
+      `;
+    }).join("")}
+
 </div>
 <h3 style="margin-top:24px">Glossário</h3><div class="grid" id="gl">${GLOSS.map(g => `<div class="card" data-t="${esc(g[0] + " " + g[1]).toLowerCase()}"><h3>${g[0]}</h3><span class="mute">${g[1]}</span></div>`).join("")}</div>
 <h3>Resumos das aulas</h3><div class="grid" id="rs">${LESSONS.filter(l => l.resumo).map(l => `<a class="card" href="#/aula/${l.id}" data-t="${esc(l.titulo + " " + l.resumo).toLowerCase()}"><h3>${l.titulo}</h3><span class="mute">${l.resumo}</span></a>`).join("")}</div></section>`;
