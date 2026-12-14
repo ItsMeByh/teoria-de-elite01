@@ -753,7 +753,40 @@ const caderno = () => `
 `;
 const historia = () => `<section class="pg"><h2>História da Música</h2><p class="mute">Explore cada período. ${S ? S.hist.length : 0}/${PERIODOS.length} visitados.</p>
 <div class="tl">${PERIODOS.map(p => `<details data-p="${p.id}"><summary><b>${p.nome}</b><span class="mute">${p.anos}</span></summary><div class="det"><p>${p.resumo}</p><ul>${p.marcos.map(m => `<li>${m}</li>`).join("")}</ul><p><b>Compositores:</b> ${p.comp}</p><p><b>Curiosidade:</b> ${p.cur}</p></div></details>`).join("")}</div></section>`;
+const PARTITURAS_VIOLINO = [
+  ["Johann Pachelbel", "Cânone em Ré maior", "01_Canone_em_Re_Maior_Pachelbel.pdf"],
 
+  ["Antonio Vivaldi", "A Primavera — RV 269", "02_A_Primavera_RV269_Vivaldi.pdf"],
+  ["Antonio Vivaldi", "O Verão — RV 315", "03_O_Verao_RV315_Vivaldi.pdf"],
+  ["Antonio Vivaldi", "O Inverno — RV 297", "04_O_Inverno_RV297_Vivaldi.pdf"],
+
+  ["Johann Sebastian Bach", "Concerto para Dois Violinos — BWV 1043", "05_Concerto_Dois_Violinos_BWV1043_Bach.pdf"],
+  ["Johann Sebastian Bach", "Concerto em Lá menor — BWV 1041", "08_Concerto_Violino_La_Menor_BWV1041_Bach.pdf"],
+  ["Johann Sebastian Bach", "Chacona — BWV 1004", "18_Chacona_BWV1004_Bach.pdf"],
+  ["Johann Sebastian Bach", "Prelúdio — BWV 1006", "19_Preludio_BWV1006_Bach.pdf"],
+
+  ["Wolfgang Amadeus Mozart", "Uma Pequena Serenata Noturna — K. 525", "06_Pequena_Serenata_Noturna_K525_Mozart.pdf"],
+  ["Wolfgang Amadeus Mozart", "Concerto para Violino nº 3 — K. 216", "09_Concerto_Violino_3_K216_Mozart.pdf"],
+  ["Wolfgang Amadeus Mozart", "Concerto para Violino nº 5 — K. 219", "10_Concerto_Violino_5_K219_Mozart.pdf"],
+
+  ["Ludwig van Beethoven", "Sinfonia nº 5 — Op. 67", "07_Sinfonia_5_Op67_Beethoven.pdf"],
+  ["Ludwig van Beethoven", "Romance nº 2 — Op. 50", "11_Romance_2_Op50_Beethoven.pdf"],
+  ["Ludwig van Beethoven", "Sonata Primavera — Op. 24", "12_Sonata_Primavera_Op24_Beethoven.pdf"],
+
+  ["Felix Mendelssohn", "Concerto em Mi menor — Op. 64", "13_Concerto_Mi_Menor_Op64_Mendelssohn.pdf"],
+  ["Max Bruch", "Concerto para Violino nº 1 — Op. 26", "14_Concerto_Violino_1_Op26_Bruch.pdf"],
+  ["Jules Massenet", "Meditação de Thaïs", "15_Meditacao_Thais_Massenet.pdf"],
+  ["Vittorio Monti", "Csárdás", "16_Csardas_Monti.pdf"],
+  ["Edward Elgar", "Salut d'Amour — Op. 12", "17_Salut_dAmour_Op12_Elgar.pdf"],
+
+  ["Niccolò Paganini", "Capricho nº 24 — Op. 1", "20_Capricho_24_Op1_Paganini.pdf"],
+  ["Niccolò Paganini", "La Campanella — Op. 7", "21_La_Campanella_Op7_Paganini.pdf"],
+
+  ["Piotr Tchaikovsky", "Concerto para Violino — Op. 35", "22_Concerto_Violino_Op35_Tchaikovsky.pdf"],
+  ["Pablo de Sarasate", "Aires Ciganos — Op. 20", "23_Aires_Ciganos_Op20_Sarasate.pdf"],
+  ["Camille Saint-Saëns", "Introdução e Rondó Caprichoso — Op. 28", "24_Introducao_Rondo_Caprichoso_Op28_SaintSaens.pdf"],
+  ["Giuseppe Tartini", "Sonata O Trilo do Diabo", "25_Sonata_Trilo_do_Diabo_Tartini.pdf"]
+];
 const materiais = () => `<section class="pg"><h2>Materiais</h2><label>Buscar<input id="busca" type="search" placeholder="Ex.: compasso"></label>
 <div class="card" style="margin-top:20px; margin-bottom:24px">
   <h3>📓 Meu Caderno Musical</h3>
