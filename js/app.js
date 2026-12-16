@@ -837,7 +837,7 @@ const materiais = () => `<section class="pg"><h2>Materiais</h2><label>Buscar<inp
     }).join("")}
 
 </div>
-<h3>Resumos das aulas</h3><div class="grid" id="rs">${LESSONS.filter(l => l.resumo).map(l => `<a class="card" href="#/aula/${l.id}" data-t="${esc(l.titulo + " " + l.resumo).toLowerCase()}"><h3>${l.titulo}</h3><span class="mute">${l.resumo}</span></a>`).join("")}</div></section>`;
+</section>`;
 
 const banco = () => LESSONS.filter(l => l.quiz).flatMap(l => l.quiz.map(q => ({ ...q, a: l.id, t: l.titulo })));
 const avaliacoes = () => {
