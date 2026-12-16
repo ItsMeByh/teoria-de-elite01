@@ -813,7 +813,7 @@ const materiais = () => `<section class="pg"><h2>Materiais</h2><label>Buscar<inp
       );
 
       return `
-        <details class="card">
+<details class="card pasta-partitura">
           <summary>
             📁 ${esc(compositor)} — ${obras.length} obra(s)
           </summary>
