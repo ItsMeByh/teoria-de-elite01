@@ -189,3 +189,11 @@ nav a{padding:6px 10px}
 .pasta-partitura[open] > summary {
   border-color: transparent;
 }
+/* Organização dos cartões da Biblioteca de Partituras */
+.biblioteca-grid {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 220px), 1fr)
+  );
+  align-items: start;
+}
