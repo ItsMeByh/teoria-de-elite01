@@ -1356,8 +1356,16 @@ document.addEventListener("submit", async e => {
 });
 document.addEventListener("input", e => {
   if (e.target.id !== "busca") return;
-  const v = e.target.value.toLowerCase();
-  document.querySelectorAll("#gl .card,#rs .card").forEach(c => c.hidden = !c.dataset.t.includes(v));
+
+  const termo = e.target.value.trim().toLocaleLowerCase("pt-BR");
+
+  document
+    .querySelectorAll(".biblioteca-grid .pasta-partitura")
+    .forEach(pasta => {
+      const conteudo = pasta.textContent.toLocaleLowerCase("pt-BR");
+
+      pasta.hidden = !conteudo.includes(termo);
+    });
 });
 document.addEventListener("toggle", e => {
   const d = e.target; if (!d.dataset || !d.dataset.p || !d.open || !S) return;
