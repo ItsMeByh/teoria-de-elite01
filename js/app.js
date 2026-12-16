@@ -814,9 +814,15 @@ const materiais = () => `<section class="pg"><h2>Materiais</h2><label>Buscar<inp
 
       return `
 <details class="card pasta-partitura">
-          <summary>
-            📁 ${esc(compositor)} — ${obras.length} obra(s)
-          </summary>
+         <summary>
+  <span class="nome-compositor">
+    📁 ${esc(compositor)}
+  </span>
+
+  <small class="quantidade-obras">
+    ${obras.length} ${obras.length === 1 ? "obra" : "obras"} disponíveis
+  </small>
+</summary>
 
           ${obras.map(obra => `
             <div style="margin:16px 0">
