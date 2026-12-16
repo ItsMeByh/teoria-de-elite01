@@ -803,7 +803,7 @@ const materiais = () => `<section class="pg"><h2>Materiais</h2><label>Buscar<inp
   Explore nossa coleção de obras clássicas para violino.
 </p>
 
-<div class="grid">
+<div class="grid biblioteca-grid">
 
   ${[...new Set(PARTITURAS_VIOLINO.map(p => p[0]))]
     .map(compositor => {
