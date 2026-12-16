@@ -197,3 +197,35 @@ nav a{padding:6px 10px}
   );
   align-items: start;
 }
+/* Informações dos compositores */
+.pasta-partitura > summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.nome-compositor {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.quantidade-obras {
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Indicador de expansão */
+.pasta-partitura > summary::after {
+  content: "⌄";
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  font-size: 20px;
+  color: var(--mute);
+}
+
+.pasta-partitura[open] > summary::after {
+  transform: rotate(180deg);
+}
