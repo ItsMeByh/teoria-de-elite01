@@ -702,6 +702,45 @@ function aulaNivel1(id) {
     </section>
   `;
 }
+function corrigirQuizNivel1() {
+  const numero = Number(location.hash.split("/")[2]);
+  const aulaAtual = AULAS_NIVEL_1.find(
+    aula => aula.numero == numero
+  );
+
+  if (!aulaAtual) return;
+
+  const questoes = aulaAtual.quiz || [];
+  const resultado = document.querySelector(
+    "#resultado-quiz-nivel1"
+  );
+
+  if (!resultado || !questoes.length) return;
+
+  let acertos = 0;
+
+  for (let i = 0; i < questoes.length; i++) {
+    const selecionada = document.querySelector(
+      `input[name="quiz-nivel1-${aulaAtual.numero}-${i}"]:checked`
+    );
+
+    if (!selecionada) {
+      resultado.textContent =
+        "⚠️ Responda todas as questões antes de corrigir.";
+      return;
+    }
+
+    if (Number(selecionada.value) === Number(questoes[i].c)) {
+      acertos++;
+    }
+  }
+
+  const total = questoes.length;
+  const porcentagem = Math.round((acertos / total) * 100);
+
+  resultado.textContent =
+    `🎯 Você acertou ${acertos} de ${total} questões (${porcentagem}%).`;
+}
 function responder(b) {
   const l = LESSONS.find(x => x.id == location.hash.split("/")[2]), i = +b.dataset.q, ok = +b.dataset.o === l.quiz[i].c;
   b.classList.add(ok ? "ok" : "err");
