@@ -251,3 +251,25 @@ nav a{padding:6px 10px}
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
+/* Alternativas do quiz — novas aulas */
+#quiz-nivel1 .q label:has(input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+#quiz-nivel1 .q label:has(input[type="radio"]:checked) {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, .08);
+}
+
+#quiz-nivel1 .q label:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
